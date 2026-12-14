@@ -2,6 +2,8 @@ import './style.css';
 import { BlockScene, type Tool } from './scene';
 import { COLORS, PRESETS, clone, project, projected, equal, checkAddition, validScene, type Cube, type View } from './geometry';
 
+document.title = '方见 · 空间思维实验室';
+
 const icons: Record<string,string> = {
  cube:'<path d="m12 3 9 5v8l-9 5-9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/>',
  plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',
@@ -52,7 +54,7 @@ try { const stored=localStorage.getItem('fangjian-scene-v1'); if(stored){const v
 
 document.querySelector('#app')!.innerHTML=`
   <header class="app-header">
-    <a class="brand" href="#" aria-label="方见，空间思维实验室"><span class="brand-mark">${icon('cube')}</span><span class="brand-name">方见<span class="brand-divider"></span><span class="brand-tag">空间思维实验室</span></span><span class="beta">BETA</span></a>
+    <a class="brand" href="./" aria-label="返回方块奇境" title="返回方块奇境"><span class="brand-mark">${icon('cube')}</span><span class="brand-name">方见<span class="brand-divider"></span><span class="brand-tag">空间思维实验室</span></span><span class="beta">BETA</span></a>
     <nav class="mode-switch" aria-label="工作模式">
       <button data-mode="build" class="active">${icon('cube')}<span>自由搭建</span></button><button data-mode="practice">${icon('book')}<span>动手做题</span></button><button data-mode="explain">${icon('bulb')}<span>一起讲解</span></button>
     </nav>

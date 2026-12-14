@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f6f7fb" />
     <meta name="description" content="自由搭建方块，观察三视图，在动手探索中理解空间。" />
-    <title>方见 · 空间思维实验室</title>
+    <link rel="icon" href="data:," />
+    <title>方见 · 消失的桥</title>
   </head>
-  <body><div id="app"></div><script type="module" src="/src/main.ts"></script></body>
+  <body><div id="app"></div><script type="module" >if (location.search === "?lab") import("/src/main.ts"); else if (location.search === "?shadows") import("/src/game.ts"); else import("/src/bridge.ts");</script></body>
 </html>

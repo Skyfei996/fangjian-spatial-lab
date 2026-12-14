@@ -6,6 +6,8 @@
 
 - `src/geometry.ts`：与界面和 Three.js 无关的整数网格模型、投影与题目校验；坐标为 x 左右、y 高度、z 前后，前方为 +z。
 - `src/scene.ts`：Three.js 场景、相机、拾取与教学高亮。自由观察只移动相机，不改变题目的前方。
+- `src/bridge.ts`、`src/bridge.css` 与 `src/river.ts`：首页「消失的桥」交互、界面与河岸场景。`src/bridge-path.ts` 负责桥面寻路，步行状态包含是否携带星星，独立于 Three.js。
+- `src/game.ts`、`src/game.css`、`src/island.ts`、`src/sky.svg`：影子关卡入口、界面与浮空岛场景。`src/levels.ts` 维护关卡和投影判题，新增关卡需验证初始未解且示例可通关。
 - `src/main.ts`、`src/style.css`：中文交互、响应式布局与本地存储。
 - `tests/`：投影与题目失败路径测试。
 - `.github/workflows/deploy.yml`：检查、测试、构建及 GitHub Pages 发布；推送到 `main` 时执行。

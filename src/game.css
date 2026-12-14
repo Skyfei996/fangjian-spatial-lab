@@ -1,0 +1,98 @@
+*{box-sizing:border-box}
+body{margin:0;color:#193e63;font:600 16px "Microsoft YaHei",sans-serif;background:linear-gradient(#89d3ff,#c0edff 58%,#e5f9ff)}
+#app{height:100dvh;position:relative;min-height:590px;overflow:hidden}
+#sky,#stage{position:absolute;inset:0}
+#sky{background:url('./sky.svg') center/100% 100%}
+#stage{inset:14% 0 10%}
+svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+header,strong,button,a,#stars,.bar,.tools,small,h2,#message,nav{display:flex;align-items:center;justify-content:center;gap:9px}
+button,a,#stars{border:none;font:inherit;color:inherit;text-decoration:none;cursor:pointer;background:#fff;border-radius:18px;padding:0 18px;height:48px;box-shadow:0 4px 0 #b6dced,0 8px 18px #22568318;transition:transform .15s}
+button:hover:not(:disabled),a:hover{transform:translateY(-2px);filter:brightness(1.03)}
+button:active:not(:disabled){transform:translateY(2px)}
+button:disabled{opacity:.45;cursor:default}
+header{position:absolute;top:3.6%;left:3%;right:3%;gap:16px}
+strong{font-size:clamp(23px,2.1vw,35px);font-weight:1000;margin-right:auto;color:#184974;letter-spacing:1px;text-shadow:0 2px #ffffffb3}
+strong svg{width:44px;height:48px;stroke:white;stroke-width:2;filter:drop-shadow(0 3px 1px #3774b039)}
+#stars{cursor:default;font:bold 18px system-ui}
+.star{fill:#ffd337;stroke:#f4a41c}
+a svg{color:#3385e6}
+#help{width:48px;padding:0;border-radius:50%}
+#help span,nav span{display:none}
+section{position:absolute;top:4.5%;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;white-space:nowrap}
+#map{margin:auto;pointer-events:auto;height:35px;border-radius:24px;font-size:15px;background:#297dd5;color:white;box-shadow:0 3px #2168ba}
+#map svg{width:17px}
+h1{font-weight:1000;font-size:clamp(30px,4.6vh,50px);letter-spacing:3px;margin:1.2vh 0 .4vh;text-shadow:0 3px #ffffffae}
+#task{color:#326188;letter-spacing:1px}
+aside,nav{position:absolute;top:48%;transform:translateY(-50%)}
+aside{left:6%;background:#ffffffef;border-radius:27px;padding:20px 24px;border:3px solid white;box-shadow:0 6px #c2e3f3,0 16px 35px #2067ac1c;text-align:center}
+h2{margin:0;font-size:20px}
+h2 svg{color:#3789ec}
+article b{display:block;color:#6485a1;margin:13px auto 8px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);width:clamp(108px,12vw,184px);aspect-ratio:1;gap:4px}
+article:not(:only-child) .grid{width:min(13vh,115px);margin:auto}
+.grid div{border-radius:16%;background:#e7f1f8}
+.grid .match,small i{background:#3ac99d;box-shadow:inset 0 -3px #23b58a}
+.grid .extra{background:#fd7663}
+.grid .missing,small i+i{background:#dcf1ff;border:2px dashed #4097ed;box-shadow:none}
+small{margin-top:17px;font-size:12px;gap:6px;color:#54728e}
+small i{width:12px;height:12px;border-radius:3px}
+small i+i{margin-left:6px}
+nav{right:6%;flex-direction:column;gap:19px}
+nav button{width:58px;height:58px;border-radius:21px;padding:0}
+nav svg{width:28px;height:28px;color:#357bcc}
+.hint{fill:#ffdf56;stroke:#eb951a}
+footer{position:absolute;bottom:4.5%;left:50%;transform:translateX(-50%);white-space:nowrap}
+#message{margin:0 auto 16px;font-size:14px;color:#386687}
+.notice{background:#fff;border-radius:22px;padding:8px 14px;width:fit-content;white-space:normal;text-align:center}
+.bar{gap:18px}
+.tools{background:#fff;padding:8px;border-radius:24px;box-shadow:0 5px #c1dfef,0 12px 30px #3970ac21;gap:4px}
+.tools button{height:56px;box-shadow:none;min-width:85px;border-radius:17px;padding:0 15px}
+.tools button[aria-pressed=true]{background:#318af4;color:white;box-shadow:inset 0 -4px #2173de}
+em{height:30px;width:2px;background:#e4edf7;margin:0 5px}
+#check,#next{background:linear-gradient(#38d6a3,#15bf89);box-shadow:0 5px #0b9e79,0 12px 25px #088f7740;color:white;font-size:20px;font-weight:800;height:70px;padding:0 32px;border-radius:23px}
+#check svg{stroke-width:3}
+dialog{width:min(400px,90vw);border:0;border-radius:28px;padding:38px 26px;color:inherit;text-align:center}
+dialog::backdrop{background:#133b6380;backdrop-filter:blur(5px)}
+dialog p{line-height:1.8;font-size:15px}
+dialog h2 .star{width:46px;height:46px;animation:pop .5s ease-out}
+@keyframes pop{from{transform:scale(0) rotate(-120deg)}70%{transform:scale(1.4)}}
+#close{position:absolute;top:12px;right:12px;padding:0;width:32px;height:32px;box-shadow:none}
+#close span{display:none}
+#next{margin:auto;height:50px}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:21px}
+.levels button{background:#edf7ff;position:relative;padding:0}
+.levels .current{background:#318af4;color:white}
+.levels svg{position:absolute;width:17px;right:-3px;top:-7px}
+@media(max-width:1000px){
+aside{left:3%;padding:14px}nav{right:3%}#stage{inset:16% 10% 12%}
+}
+@media(max-width:800px){
+#sky{background-size:150% 100%}
+header{top:14px;gap:7px}
+strong{font-size:19px;gap:4px}strong svg{width:29px;height:32px}
+header a,#help,#stars{height:35px;padding:0 9px;border-radius:14px;width:auto;font-size:14px;gap:4px}
+header svg{width:19px}a span{display:none}
+section{top:72px;width:100%}
+#map,h1{display:inline-flex;vertical-align:middle}
+#map{font-size:12px;height:27px;padding:0 10px;gap:4px}
+h1{margin:0 0 0 10px;font-size:23px}
+#task{font-size:13px;margin-top:6px}
+#stage{inset:185px 0 98px}
+aside{top:146px;left:4%;transform:none;padding:7px 10px;border-radius:15px;display:flex;gap:10px;align-items:center;border:0}
+aside h2{font-size:12px;flex-direction:column;gap:2px}
+#targets{display:flex;gap:8px}
+article b{font-size:11px;margin:0 0 4px}
+.grid,article:not(:only-child) .grid{width:min(15vw,7.2vh);gap:2px}
+small{display:none}
+nav{top:154px;transform:none;gap:9px}
+nav button{width:37px;height:37px;border-radius:14px}
+nav svg{width:21px}
+footer{bottom:max(17px,env(safe-area-inset-bottom));width:96%}
+#message{font-size:12px;margin-bottom:10px}
+.bar{gap:9px}.tools{padding:5px;gap:0;border-radius:17px}
+.tools button{min-width:0;width:14vw;max-width:70px;padding:0;height:48px;font-size:11px;gap:2px;flex-direction:column;border-radius:13px}
+.tools svg{width:19px;height:19px}em{margin:0 1px}
+#check{height:56px;font-size:15px;border-radius:17px;padding:0 12px;gap:4px}
+#check svg{width:18px}
+}
+@media(max-height:700px) and (min-width:801px){section{top:2%}footer{bottom:2%}#stage{inset:17% 0 15%}}
